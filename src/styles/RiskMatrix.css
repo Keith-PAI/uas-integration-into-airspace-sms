@@ -1,0 +1,194 @@
+.matrix-section {
+  padding: 3rem 2.5rem;
+}
+
+.matrix-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.matrix-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.matrix-select {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  min-width: 250px;
+}
+
+.matrix-select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.matrix-scenario-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.matrix-wrapper {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.matrix-y-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.matrix-container {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.matrix-x-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+}
+
+.risk-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.matrix-corner {
+  background: var(--bg-secondary);
+  width: 120px;
+}
+
+.matrix-header-cell {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  letter-spacing: 0.03em;
+}
+
+.matrix-row-header {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.matrix-cell {
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: top;
+  min-height: 60px;
+  position: relative;
+}
+
+.matrix-risk-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.matrix-hazard-marker {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  padding: 0.15rem 0.35rem;
+  margin: 0.15rem auto;
+  max-width: fit-content;
+  line-height: 1.3;
+}
+
+.matrix-legend {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.legend-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .matrix-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .matrix-select {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .matrix-wrapper {
+    flex-direction: column;
+  }
+
+  .matrix-y-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .matrix-header-cell,
+  .matrix-row-header {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.25rem;
+  }
+
+  .matrix-corner {
+    width: 80px;
+  }
+}

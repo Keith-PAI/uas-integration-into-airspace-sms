@@ -1,0 +1,110 @@
+.hazards-section {
+  padding: 3rem 2.5rem;
+}
+
+.hazards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.hazard-card {
+  perspective: 1000px;
+  min-height: 320px;
+  cursor: pointer;
+}
+
+.hazard-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.hazard-card--flipped .hazard-card-inner {
+  transform: rotateY(180deg);
+}
+
+.hazard-card-front,
+.hazard-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.hazard-card-front:hover,
+.hazard-card-back:hover {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 20px var(--accent-amber-dim);
+}
+
+.hazard-card-back {
+  transform: rotateY(180deg);
+  border-color: var(--accent-green);
+}
+
+.hazard-card-back:hover {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 20px var(--accent-green-dim);
+}
+
+.hazard-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hazard-card-section {
+  margin-bottom: 0.75rem;
+  flex: 1;
+}
+
+.hazard-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-blue);
+  margin-bottom: 0.3rem;
+}
+
+.hazard-label--warning {
+  color: var(--accent-amber);
+}
+
+.hazard-label--rec {
+  color: var(--accent-green);
+}
+
+.hazard-card-section p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.hazard-flip-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .hazards-grid {
+    grid-template-columns: 1fr;
+  }
+}
